@@ -14,3 +14,5 @@
 - **Performance tab**: CPU and memory cards, a CPU graph of all addons and the five busiest, every
   loaded addon by CPU, and a memory graph.
 - Resizable and scalable window, minimap button, settings page, and a help link for bug reports.
+- **Addon Control Panel** button in the game menu (Esc), right under AddOns. It can be turned off in
+  the settings or with `/facp gamemenu`.

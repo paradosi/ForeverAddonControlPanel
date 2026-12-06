@@ -65,6 +65,7 @@ For **WoW Forever** only.
   - Every loaded addon in a table by CPU: now, session, slowest frame, frames over 50 ms, memory.
     Click one to find it in the Addons tab.
   - A **memory graph** of all addons together.
+- **A button in the game menu** (Esc): *Addon Control Panel*, right under *AddOns*.
 - **Minimap button** (left-click: the window, right-click: settings; it can be hidden), the addon
   compartment entry, and a settings page under Esc > Options > AddOns.
 - **Help and bug reports:** the settings page shows the version, and its button gives you this
@@ -86,7 +87,7 @@ game.
 
 ## Usage
 
-Type `/facp`, or click the minimap button.
+Type `/facp`, click the minimap button, or press Esc and pick **Addon Control Panel**.
 
 ### Examples
 
@@ -123,6 +124,7 @@ graph shows which line climbs; the table under it shows the addon with the most 
 | `/facp scale 80-150` | Window size in percent |
 | `/facp reset` | Window back to the middle, default size, 100% |
 | `/facp minimap` | Show or hide the minimap button |
+| `/facp gamemenu` | Show or hide the button in the game menu (Esc) |
 | `/facp help` | This list, with the version and the help address |
 
 ## Configuration
@@ -134,6 +136,7 @@ Everything is account-wide, saved in `FACPDB`.
 |---|---|---|
 | Window scale | 100% | Text and spacing together, 80–150% |
 | Show the minimap button | on | Also `/facp minimap` |
+| Add a button to the game menu (Esc) | on | Also `/facp gamemenu`; applies the next time the menu opens |
 | Offer to switch profiles by their rules | on | Off: rules are kept but never prompt |
 | Also on entering or leaving an instance | on | Off: rules are checked at login and on level-up only |
 | Record CPU while the window is closed | on | One reading a second, so the graphs have history |
@@ -184,6 +187,13 @@ the kinds that are set must all match. The first automatic profile in the list t
 applies. The check runs 3 seconds after login, on level-up, and 2 seconds after
 `PLAYER_ENTERING_WORLD` when the instance type (`IsInInstance`) changed. *Not now* is remembered per
 profile and instance type until the next reload.
+
+**The game menu button** is FACP's own, made once from Blizzard's `GameMenuFrameButtonTemplate`
+and parented to the menu. Blizzard rebuilds the menu on every open (`InitButtons`), numbering its
+buttons with `layoutIndex`; a hook gives FACP's button the AddOns button's index plus 0.5, and the
+menu's own layout places it there. The more common way, calling the menu's `AddButton` from that
+hook, writes addon values into Blizzard's tables, which also drive Log Out (`Logout()` is
+protected on Forever) and could get it blocked as "Interface action failed because of an AddOn".
 
 **Share strings** are `FACP1:` followed by base64 of deflate of CBOR, all from the game's own
 `C_EncodingUtil`, so no serialiser library is shipped. Pasted text is treated as untrusted: every
@@ -243,7 +253,7 @@ Project layout:
 | `Dialogs.lua` | Switch prompt, import/export box, name box, confirm box |
 | `UI.lua` | The window: header, tabs, footer, drag, resize, scale; the right-click menu |
 | `AddonsView.lua`, `ProfilesView.lua`, `PerfView.lua` | The three tabs |
-| `Options.lua`, `Minimap.lua`, `Slash.lua` | Settings page, minimap button, `/facp` |
+| `Options.lua`, `Minimap.lua`, `GameMenu.lua`, `Slash.lua` | Settings page, minimap button, the Esc menu button, `/facp` |
 | `Theme.lua`, `Widgets.lua`, `List.lua`, `MinimapButton.lua` | Shared with the other Forever addons (byte-identical) |
 | `tests/smoke.lua` | The headless test (not packaged) |
 

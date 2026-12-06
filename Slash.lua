@@ -14,6 +14,7 @@ local HELP = {
     "/facp scale 80-150  ·  window size",
     "/facp reset  ·  window back to its default place, size and scale",
     "/facp minimap  ·  show or hide the minimap button",
+    "/facp gamemenu  ·  show or hide the button in the game menu (Esc)",
 }
 
 local function Why()
@@ -75,6 +76,10 @@ SlashCmdList.FACP = function(msg)
         ns.settings.minimap = not ns.settings.minimap
         ns.UpdateMinimapButton()
         ns.Print("minimap button " .. (ns.settings.minimap and "shown." or "hidden."))
+    elseif cmd == "gamemenu" then
+        ns.settings.gameMenu = not ns.settings.gameMenu
+        ns.UpdateGameMenuButton()
+        ns.Print("game menu button " .. (ns.settings.gameMenu and "shown." or "hidden."))
     elseif cmd == "scale" then
         local n = tonumber(rest)
         if not n then ns.Print("window scale is " .. ns.settings.scale .. "%: /facp scale 80-150."); return end

@@ -130,7 +130,25 @@ function CreateColor() return {} end
 function tinsert(t, v) table.insert(t, v) end
 strmatch = string.match
 if not rawget(_G, "wipe") then wipe = function(t) for k in pairs(t) do t[k] = nil end return t end end
-function hooksecurefunc() end
+-- The Esc menu: a pool of buttons rebuilt by InitButtons, AddOns among them
+ADDONS = "AddOns"
+local menuButtons = {}
+GameMenuFrame = CreateFrame("Frame", "GameMenuFrame")
+GameMenuFrame.buttonPool = { EnumerateActive = function() return pairs(menuButtons) end }
+function GameMenuFrame:InitButtons()
+    menuButtons = {}
+    for i, label in ipairs({ "Options", "Shop", "AddOns", "Edit Mode", "Support" }) do
+        local b = CreateFrame("Button"); b:SetText(label); b.layoutIndex = i
+        menuButtons[b] = true
+    end
+end
+local menuHooks = {}
+function hooksecurefunc(t, name, fn)
+    if type(t) == "table" and name == "InitButtons" then
+        local orig = t.InitButtons
+        t.InitButtons = function(self, ...) orig(self, ...); fn(self, ...) end
+    end
+end
 Minimap = CreateFrame("Frame", "Minimap")
 Minimap.GetCenter = function() return 100, 100 end
 
@@ -478,6 +496,18 @@ check(reloads == r0 + 1, "/facp profile raid switches and reloads")
 SlashCmdList.FACP("profile nope")
 SlashCmdList.FACP("")
 check(not FACPFrame:IsShown(), "/facp closes the window when open")
+
+---- The game menu button
+
+GameMenuFrame:InitButtons()
+check(FACPGameMenuButton:IsShown() and FACPGameMenuButton.layoutIndex == 3.5, "the game menu gets a button right after AddOns")
+check(FACPGameMenuButton:GetText() == "Addon Control Panel", "labelled Addon Control Panel")
+FACPGameMenuButton.scripts.OnClick(FACPGameMenuButton)
+check(FACPFrame:IsShown(), "it opens the window")
+SlashCmdList.FACP("gamemenu")
+GameMenuFrame:InitButtons()
+check(not FACPGameMenuButton:IsShown(), "/facp gamemenu hides it")
+SlashCmdList.FACP("gamemenu")
 
 ---- Settings panel
 

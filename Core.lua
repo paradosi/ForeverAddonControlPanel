@@ -8,6 +8,7 @@ ns.name = addonName
 ns.defaults = {
     minimap      = true,   -- the button on the minimap's edge
     minimapAngle = 325,    -- where on the edge, in degrees (each Forever addon has its own)
+    gameMenu     = true,   -- an "Addon Control Panel" button in the Esc menu, under AddOns
     scale        = 100,    -- the window's size in percent, 80-150
     scope        = "char", -- the Addons tab changes "char" (this character) or "all" (every character)
     sortKey      = "name", -- name | cpu | mem

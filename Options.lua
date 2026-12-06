@@ -74,8 +74,14 @@ local function Create()
         ns.UpdateMinimapButton()
     end
     local miniNote = W.Note(host, mini, -4, "left-click: the window  ·  right-click: this  ·  drag to move it")
+    local menu = Check(miniNote, -10, "gameMenu", "Add a button to the game menu (Esc)")
+    menu.onChange = function(v)
+        s.gameMenu = v
+        ns.UpdateGameMenuButton()
+    end
+    local menuNote = W.Note(host, menu, -4, "Addon Control Panel, under AddOns")
 
-    local profSec = W.Section(host, miniNote, -18, "Profiles")
+    local profSec = W.Section(host, menuNote, -18, "Profiles")
     local auto = Check(profSec, -10, "autoProfiles", "Offer to switch profiles by their rules")
     local autoNote = W.Note(host, auto, -4,
         "at login, a profile whose rules match and differs from what's on asks to switch and reload")
