@@ -1,0 +1,33 @@
+## Interface: 16001
+## Title: Forever Addon Control Panel
+## Notes: Your addons in one window: enable and disable per character, profiles that switch themselves by character, class, level or instance, import/export strings, and live CPU and memory per addon with graphs. /facp
+## Author: paradosi-Dreamscythe
+## Version: 0.1.0
+## X-Website: https://github.com/paradosi/ForeverAddonControlPanel
+## Category-enUS: Development Tools
+## IconTexture: Interface\AddOns\ForeverAddonControlPanel\media\textures\logo_64
+## SavedVariables: FACPDB
+## AddonCompartmentFunc: FACP_OnCompartmentClick
+
+Core.lua
+Game.lua
+Profiles.lua
+Codec.lua
+Perf.lua
+Theme.lua
+Widgets.lua
+List.lua
+Graph.lua
+Dialogs.lua
+UI.lua
+AddonsView.lua
+ProfilesView.lua
+PerfView.lua
+Libs\LibStub\LibStub.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
+MinimapButton.lua
+Minimap.lua
+Options.lua
+Slash.lua
